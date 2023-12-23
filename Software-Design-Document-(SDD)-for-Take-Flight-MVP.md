@@ -115,3 +115,145 @@ High-level system layout, including major components and their interactions.
 
 
 ![TakeFlight MVP System Architecture](https://diagrams.helpful.dev/d/d:dGxxxhHS)
+
+## 6. Detailed System Design
+
+### 6.1 Microservices Design
+
+    User Service
+        Functionality: Manages user registration, authentication, and profile management.
+        Database: PostgreSQL for storing user data.
+        API Interactions: Provides endpoints for user-related operations.
+        Security: Implements JWT-based authentication.
+
+    Flight Service
+        Functionality: Fetches flight data from external APIs based on user queries.
+        Database: MongoDB, chosen for its flexibility in handling the dynamic structure of flight data.
+        API Interactions: Communicates with external flight data APIs.
+
+    Booking Service
+        Functionality: Handles the flight booking process.
+        Database: PostgreSQL for managing booking transactions.
+        API Interactions: Endpoints for booking operations.
+
+    Admin Service
+        Functionality: Provides administrative insights and analytics.
+        Database: PostgreSQL utilizes the User and Booking databases for analytics.
+        API Interactions: Admin-focused endpoints for monitoring and reports.
+
+### 6.2 Data Storage Technology
+
+    PostgreSQL and MongoDB: As mentioned above, these are used based on the specific needs of each service.
+
+### 6.3 API Gateway
+
+    Responsibility: Route requests to appropriate microservices, handle load balancing, and implement security measures like rate limiting.
+
+### 6.4 DevOps Integration
+
+    CI/CD: GitHub Actions for automating deployment workflows.
+    Containerization: Docker for creating isolated environments for each service.
+    Orchestration: Kubernetes for managing container deployment and scaling.
+
+## 7. Human Interface Design
+
+    Front-end: Developed using React, employing responsive design principles.
+    Design Framework: Material-UI for consistent and modern UI components.
+
+## 8. Resource Estimates
+
+    Hardware and software resource estimations based on projected user load and system complexity.
+
+## 9. Definitions of Data Elements
+
+### 9.1 Data Dictionary
+
+The Data Dictionary for the "Take Flight" MVP outlines the key data elements used in the system. Each entry includes the name, type, constraints, and a description of the data element.
+User Service
+
+    UserID
+        Type: UUID
+        Constraints: Primary Key, Not Null
+        Description: A unique identifier for a user.
+    Username
+        Type: String
+        Size: 50 characters
+        Constraints: Unique, Not Null
+        Description: The user's chosen username.
+    Email
+        Type: String
+        Size: 100 characters
+        Constraints: Unique, Not Null
+        Description: The user's email address.
+    PasswordHash
+        Type: String
+        Size: 255 characters
+        Constraints: Not Null
+        Description: A hashed representation of the user's password.
+
+**Flight Service**
+
+    FlightID
+        Type: String
+        Constraints: Primary Key, Not Null
+        Description: Identifier for a specific flight.
+    Carrier
+        Type: String
+        Size: 100 characters
+        Description: The airline operating the flight.
+    Origin
+        Type: String
+        Size: 3 characters (IATA code)
+        Description: Departure airport IATA code.
+    Destination
+        Type: String
+        Size: 3 characters (IATA code)
+        Description: Arrival airport IATA code.
+    DepartureTime
+        Type: DateTime
+        Description: Scheduled departure time of the flight.
+    ArrivalTime
+        Type: DateTime
+        Description: Scheduled arrival time of the flight.
+    Price
+        Type: Decimal
+        Description: Cost of the flight.
+
+**Booking Service**
+
+    BookingID
+        Type: UUID
+        Constraints: Primary Key, Not Null
+        Description: A unique identifier for a booking.
+    UserID
+        Type: UUID
+        Constraints: Foreign Key (references User.UserID)
+        Description: Identifier of the user who made the booking.
+    FlightID
+        Type: String
+        Constraints: Foreign Key (references Flight.FlightID)
+        Description: Identifier of the flight being booked.
+    BookingDate
+        Type: DateTime
+        Description: The date and time when the booking was made.
+
+**Admin Service**
+
+    LogID
+        Type: UUID
+        Constraints: Primary Key, Not Null
+        Description: Unique identifier for a log entry.
+    ActivityType
+        Type: String
+        Size: 50 characters
+        Description: Type of administrative activity logged.
+    Timestamp
+        Type: DateTime
+        Description: Time when the activity occurred.
+    Details
+        Type: String
+        Size: 500 characters
+        Description: Detailed description of the administrative activity.
+
+This Data Dictionary provides a foundation for understanding the data structure used in the "Take Flight" MVP. It will assist developers in comprehending how data is stored, managed, and related across different parts of the system.
+
