@@ -303,5 +303,49 @@ This Data Dictionary provides a foundation for understanding the data structure 
     External Entities:
         External Flight Data API.
 
+## 9.3 Data Structures
+
+This section describes the primary data structures used in the "Take Flight" MVP. The data structures are defined for each microservice and include objects, classes, and their relationships, ensuring a clear understanding of how data is organized and manipulated.
+User Service Data Structures:
+
+    User Object:
+        userID (UUID): Unique identifier for a user.
+        username (String): User's chosen username.
+        email (String): User's email address.
+        passwordHash (String): Hashed password for security.
+        createdAt (DateTime): Timestamp of account creation.
+        Relations:
+            Has many Bookings.
+
+**Flight Service Data Structures:**
+
+    Flight Object:
+        flightID (String): Identifier for a specific flight.
+        carrier (String): The airline operating the flight.
+        origin (String): Departure location (IATA code).
+        destination (String): Arrival location (IATA code).
+        departureTime (DateTime): Time of departure.
+        arrivalTime (DateTime): Time of arrival.
+        price (Decimal): Price of the flight.
+
+**Booking Service Data Structures:**
+
+    Booking Object:
+        bookingID (UUID): Unique identifier for a booking.
+        userID (UUID): Identifier of the user who made the booking, linking to User.
+        flightID (String): Identifier of the flight being booked, linking to Flight.
+        bookingDate (DateTime): The date and time when the booking was made.
+        Relations:
+            Belongs to User.
+            Belongs to Flight.
+
+**Admin Service Data Structures:**
+
+    Log Object:
+        logID (UUID): Unique identifier for a log entry.
+        activityType (String): Type of administrative activity logged.
+        timestamp (DateTime): Time when the activity occurred.
+        details (String): Detailed description of the activity.
+
 
 
