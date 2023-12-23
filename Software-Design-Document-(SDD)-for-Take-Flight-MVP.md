@@ -318,7 +318,10 @@ This Data Dictionary provides a foundation for understanding the data structure 
 ## 9.3 Data Structures
 
 This section describes the primary data structures used in the "Take Flight" MVP. The data structures are defined for each microservice and include objects, classes, and their relationships, ensuring a clear understanding of how data is organized and manipulated.
-User Service Data Structures:
+
+**User Service Data Structures:**
+
+![User Service Data Structures](https://diagrams.helpful.dev/d/d:HKkVCE7Z)
 
     User Object:
         userID (UUID): Unique identifier for a user.
@@ -331,6 +334,8 @@ User Service Data Structures:
 
 **Flight Service Data Structures:**
 
+![Flight Data ERD](https://diagrams.helpful.dev/d/d:6WJ0lGbM)
+
     Flight Object:
         flightID (String): Identifier for a specific flight.
         carrier (String): The airline operating the flight.
@@ -342,6 +347,8 @@ User Service Data Structures:
 
 **Booking Service Data Structures:**
 
+![Booking Service ERD](https://diagrams.helpful.dev/d/d:607HggP9)
+
     Booking Object:
         bookingID (UUID): Unique identifier for a booking.
         userID (UUID): Identifier of the user who made the booking, linking to User.
@@ -352,6 +359,8 @@ User Service Data Structures:
             Belongs to Flight.
 
 **Admin Service Data Structures:**
+
+![Admin Service ERD](https://diagrams.helpful.dev/d/d:E0IGjdSb)
 
     Log Object:
         logID (UUID): Unique identifier for a log entry.
