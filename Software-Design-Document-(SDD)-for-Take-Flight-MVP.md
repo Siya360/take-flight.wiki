@@ -55,3 +55,57 @@ This SDD refers to the following documents and resources:
 
     Agile development practices will be adopted with an iterative approach to feature development and testing.
     DevOps principles will guide the CI/CD processes, ensuring efficient deployment workflows and automation.
+
+## 4. Architectural Strategies
+
+The architectural strategies for the "Take Flight" MVP have been formulated to align with the project's objectives of scalability, reliability, and maintainability, while also facilitating a demonstrable implementation of DevOps practices. The strategies adopted are:
+
+### 4.1 Modularity
+
+The application will be built on a microservices architecture to ensure modularity. Each microservice will encapsulate a specific business capability, allowing for independent development, testing, deployment, and scaling.
+
+### 4.2 Containerization
+
+All microservices and other components of the application will be containerized using Docker. This ensures consistency across development, testing, and production environments, easing configuration management and deployment processes.
+
+### 4.3 Stateless Design
+
+Microservices will be designed to be stateless wherever possible, enabling seamless scaling and resilience. Stateful services, such as user sessions, will leverage external data stores to maintain state.
+
+### 4.4 Continuous Integration and Continuous Deployment (CI/CD)
+
+Leveraging GitHub Actions, the project will implement CI/CD pipelines that automate testing, building, and deployment processes, thereby ensuring that new changes are integrated smoothly and reliably into production.
+
+### 4.5 Infrastructure as Code (IaC)
+
+To automate and document the infrastructure setup, the project will utilize IaC principles. Tools like Terraform will be used to script the cloud infrastructure, ensuring that environments can be replicated quickly and accurately.
+
+### 4.6 Observability
+
+The application will be instrumented for monitoring and logging from the outset. Prometheus will be used for capturing metrics, while Grafana will serve for visualization. Logs will be centralized and managed using open-source tools to facilitate debugging and performance monitoring.
+
+### 4.7 Security by Design
+
+Security considerations will be integrated into the design and development lifecycle. This includes following best practices for secure coding, data protection, authentication, and authorization.
+
+### 4.8 API-First Approach
+
+The design and development of the application will follow an API-first approach, ensuring that the microservices are well-defined and interact through clean, well-documented RESTful interfaces.
+
+### 4.9 Decoupling
+
+The system will be designed to decouple the components as much as possible, using asynchronous communication methods like message queues for inter-service communication where appropriate, to reduce dependencies between microservices.
+
+### 4.10 Automated Testing
+
+Automated unit, integration, and end-to-end tests will be part of the development pipeline to ensure that code changes do not introduce regressions.
+
+### 4.11 Version Control and Branching Strategy
+
+Git will be used for version control with a branching strategy that supports feature-based development and release management. This approach supports the parallel development of features and facilitates the management of production and development code paths.
+
+### 4.12 Documentation
+
+Documentation will be considered a first-class citizen in the project lifecycle. In addition to inline code documentation, the project will maintain up-to-date API documentation using Swagger/OpenAPI and comprehensive README files for setup and configuration guidance.
+
+These architectural strategies will underpin the development and operational processes of the "Take Flight" MVP, ensuring that the application is robust, scalable, and maintainable, whilst also demonstrating best practices in software development and operations.
