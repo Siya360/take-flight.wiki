@@ -319,7 +319,7 @@ This Data Dictionary provides a foundation for understanding the data structure 
 
 This section describes the primary data structures used in the "Take Flight" MVP. The data structures are defined for each microservice and include objects, classes, and their relationships, ensuring a clear understanding of how data is organized and manipulated.
 
-**User Service Data Structures:**
+### User Service Data Structures:
 
 ![User Service Data Structures](https://diagrams.helpful.dev/d/d:HKkVCE7Z)
 
