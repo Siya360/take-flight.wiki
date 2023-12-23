@@ -109,3 +109,8 @@ Git will be used for version control with a branching strategy that supports fea
 Documentation will be considered a first-class citizen in the project lifecycle. In addition to inline code documentation, the project will maintain up-to-date API documentation using Swagger/OpenAPI and comprehensive README files for setup and configuration guidance.
 
 These architectural strategies will underpin the development and operational processes of the "Take Flight" MVP, ensuring that the application is robust, scalable, and maintainable, whilst also demonstrating best practices in software development and operations.
+
+## 5. System Architecture
+High-level system layout, including major components and their interactions. 
+
+![image](https://github.com/Siya360/take-flight/assets/5731108/59dbaea8-4f66-47d6-bacf-47dc14998e91)
