@@ -502,3 +502,61 @@ In this section of the Software Design Document (SDD) for the "Take Flight" MVP,
     Data Collection: Prometheus collects metrics from each microservice.
     Dashboard Design: Grafana dashboards are configured to display key metrics in an intuitive format.
 
+## 13. User Interface Design
+
+_In this section of the Software Design Document (SDD) for the "Take Flight" MVP, we detail the design of the user interface (UI). This includes the layout of screens, the design and behavior of widgets, and the overall control flow of the user interaction._
+
+### 13.1 Overview of UI Design
+
+    Design Philosophy: The UI aims to provide an intuitive, responsive, and accessible experience. Material-UI components are used to ensure consistency and familiarity.
+    Responsive Design: The UI adapts to different screen sizes, ensuring usability on mobile devices, tablets, and desktops.
+
+### 13.2 Main Screens and Layouts
+
+    Landing Page
+        Layout: A welcoming screen with navigation options to log in, sign up, or start a flight search.
+        Widgets: Includes a search bar, promotional banners, and user authentication options.
+        Navigation: Links to other parts of the application (About, Contact, Help).
+
+    User Authentication (Login/Signup)
+        Layout: Forms for user login and registration.
+        Widgets: Text fields for username/email and password, buttons for submitting or switching between login and signup.
+        Control Flow: On successful login/signup, the user is redirected to their dashboard or previous action.
+
+    Flight Search Results
+        Layout: Displays a list of flights based on the search criteria.
+        Widgets: Filter options, flight cards displaying flight details, booking buttons.
+        Control Flow: Selecting a flight leads to the booking process.
+
+    User Dashboard
+        Layout: Accessible post-login, showing user profile, booking history, and settings.
+        Widgets: Profile information section, list of previous bookings, settings options.
+        Control Flow: Options to view or modify profile details, review past bookings, or change settings.
+
+    Booking Flow
+        Layout: A multi-step process to complete a flight booking.
+        Widgets: Forms to enter passenger details, payment information, and confirmation screens.
+        Control Flow: Users can navigate through the booking steps, with options to go back or cancel.
+
+    Admin Panel
+        Layout: A dashboard providing administrative controls and insights.
+        Widgets: Analytics charts, user and booking management tables, system logs.
+        Control Flow: Admins can switch between different data views, manage users/bookings, and view system reports.
+
+### 13.3 Interactive Elements
+
+    Buttons and Links: Clearly labeled, providing cues for the next action or navigation.
+    Forms: Validation feedback is provided in real-time to enhance user experience.
+
+### 13.4 User Feedback and Error Handling
+
+    Notifications: For actions like successful booking or profile updates.
+    Error Messages: Clear and helpful error messages for issues like login failures or invalid inputs.
+
+### 13.5 Prototypes and Mockups
+
+    Wireframes: Early design sketches of each UI screen.
+    Mockups: High-fidelity designs representing the final look and feel.
+
+_The UI design focuses on providing a seamless and engaging user experience. Each screen is designed to be intuitive and functional, with a clear control flow that guides the user through their interactions with the application. The use of Material-UI ensures a modern and cohesive appearance across all screens and components._
+
