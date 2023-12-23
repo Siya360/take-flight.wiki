@@ -255,5 +255,53 @@ User Service
         Size: 500 characters
         Description: Detailed description of the administrative activity.
 
-This Data Dictionary provides a foundation for understanding the data structure used in the "Take Flight" MVP. It will assist developers in comprehending how data is stored, managed, and related across different parts of the system.
+This Data Dictionary provides a foundation for understanding the data structure used in the "Take Flight" MVP. It will assist the internal team and third-party developers in comprehending how data is stored, managed, and related across different parts of the system.
+
+## 9.2 Data Flow Diagrams
+
+### 1. Level 0 DFD (Context Diagram):
+
+    System: Represented as a single process labelled "Take Flight System."
+    External Entities:
+        Users: Interact with the system for flight booking and information.
+        External Flight Data API: The system interacts with this entity to fetch real-time flight data.
+    Data Flows:
+        Between Users and the Take Flight System: "Flight Search Requests," "User Authentication Data," "Flight Booking Requests," "Flight Data," and "Booking Confirmations."
+        Between the Take Flight System and External Flight Data API: "Flight Information Requests" and "Flight Information Responses."
+
+## 2. Level 1 DFD:
+
+    Processes:
+        User Service: Manages user data and authentication.
+        Flight Service: Fetches and processes flight data.
+        Booking Service: Handles flight booking logic.
+        Admin Service: Provides administrative functionalities.
+    Data Stores:
+        User Database: Stores user profiles and authentication details.
+        Flight Database: Stores flight data and related information.
+        Booking Database: Records booking transactions.
+    Data Flows:
+        Users send and receive data to/from User and Booking Services.
+        Flight Service interacts with the Flight Database and External Flight Data API.
+        Admin Service retrieves data from all databases for monitoring and analytics.
+    External Entities:
+        Users and the External Flight Data API as described in the Level 0 DFD.
+
+## 3. Level 2 DFD (For Flight Service as an example):
+
+    Processes Within Flight Service:
+        Flight Data Retrieval: Responsible for communicating with the external API.
+        Flight Data Processing: Processes the data received to fit the application’s format.
+        Flight Cache Management: Caches recent flight queries for performance optimization.
+    Data Stores:
+        Flight Cache: Temporarily stores recent flight search results.
+        Flight Database: As described in Level 1 DFD.
+    Data Flows:
+        "Flight Information Requests" from Flight Data Retrieval to External Flight Data API.
+        "Flight Information Responses" from External Flight Data API to Flight Data Processing.
+        Processed flight data is stored in the Flight Database and Flight Cache.
+    External Entities:
+        External Flight Data API.
+
+
 
