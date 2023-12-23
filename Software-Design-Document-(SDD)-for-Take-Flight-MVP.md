@@ -352,4 +352,60 @@ User Service Data Structures:
 Each microservice in the "Take Flight" system has its own set of data structures, which are tailored to its specific functionality. These structures define the shape and form of data, ensuring that each part of the system can effectively store, process, and transmit information. Understanding these data structures is crucial for developers working on or interfacing with different parts of the system, as it allows for consistent data handling and integration across services.
 
 
+## 10. Design Decisions
 
+This section of the Software Design Document (SDD) for the "Take Flight" MVP outlines and explains the key design decisions made during the planning and development phases. These decisions are crucial in shaping the system's architecture, functionality, and overall performance.
+10.1 Choice of Microservices Architecture
+
+    Decision: Implement a microservices architecture.
+    Rationale: Provides scalability, modularity, and flexibility. Each service (User, Flight, Booking, Admin) can be developed, deployed, and scaled independently.
+
+### 10.2 Selection of Data Storage Technologies
+
+    Decision: Use PostgreSQL for User and Booking Services and MongoDB for the Flight Service.
+    Rationale: PostgreSQL offers robust transactional support and is well-suited for structured data with relations, such as user and booking data. MongoDB’s flexibility is ideal for the dynamic nature of flight data.
+
+### 10.3 API Design Approach
+
+    Decision: Adopt a RESTful API design.
+    Rationale: REST APIs are widely used, easy to understand, and work well for web applications. They ensure a scalable and flexible interaction model with the front-end.
+
+### 10.4 Containerization with Docker
+
+    Decision: Containerize all services using Docker.
+    Rationale: Facilitates consistency across different environments, simplifies deployment, and is beneficial for scaling microservices.
+
+### 10.5 Kubernetes for Orchestration
+
+    Decision: Use Kubernetes for container orchestration.
+    Rationale: Offers powerful tools for automating deployment, scaling, and operations of containerized applications.
+
+### 10.6 Implementation of CI/CD Pipelines
+
+    Decision: Use GitHub Actions for CI/CD.
+    Rationale: Integrates seamlessly with the GitHub repository, automates testing and deployment, and enhances the overall efficiency of the development process.
+
+### 10.7 Monitoring and Logging
+
+    Decision: Implement Prometheus for monitoring and Grafana for visualization.
+    Rationale: These tools provide powerful monitoring capabilities and customizable dashboards, essential for maintaining the health and performance of the application.
+
+### 10.8 Security Considerations
+
+    Decision: Employ JWT for authentication, enforce HTTPS, and follow best security practices in coding.
+    Rationale: Ensures a secure communication channel and safe handling of user data.
+
+### 10.9 User Interface Development
+
+    Decision: Build the front-end using React with Material-UI.
+    Rationale: React provides a component-based architecture which is ideal for building interactive UIs. Material-UI offers a comprehensive suite of UI tools for a sleek and user-friendly design.
+
+### 10.10 Big Data and Scalability
+
+    Decision: Design with future scalability in mind, particularly for handling big data.
+    Rationale: Aligns with the project's long-term vision to evolve into a full-scale application capable of processing large volumes of data and integrating advanced data pipelines.
+
+### 10.11 Open-Source Tooling
+
+    Decision: Utilize open-source technologies exclusively.
+    Rationale: Aligns with the project's goal to be a showcase and skill demonstration, ensuring accessibility and collaboration opportunities within the developer community.
