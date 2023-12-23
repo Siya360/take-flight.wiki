@@ -123,26 +123,93 @@ High-level system layout, including major components and their interactions.
 
 ### 6.1 Microservices Design
 
-    User Service
-        Functionality: Manages user registration, authentication, and profile management.
-        Database: PostgreSQL for storing user data.
-        API Interactions: Provides endpoints for user-related operations.
-        Security: Implements JWT-based authentication.
+### 6.1 Component Design
+### 6.1.1 Component #1: User Service
+### 6.1.1.1 Design Overview
 
-    Flight Service
-        Functionality: Fetches flight data from external APIs based on user queries.
-        Database: MongoDB, chosen for its flexibility in handling the dynamic structure of flight data.
-        API Interactions: Communicates with external flight data APIs.
+![User Service Component](https://diagrams.helpful.dev/d/d:T8jQGTfB)
 
-    Booking Service
-        Functionality: Handles the flight booking process.
-        Database: PostgreSQL for managing booking transactions.
-        API Interactions: Endpoints for booking operations.
+The User Service handles all operations related to user management. It provides endpoints for user registration, authentication, profile management, and preferences.
 
-    Admin Service
-        Functionality: Provides administrative insights and analytics.
-        Database: PostgreSQL utilizes the User and Booking databases for analytics.
-        API Interactions: Admin-focused endpoints for monitoring and reports.
+### 6.1.1.2 Component Interfaces
+
+    RESTful API Endpoints: Exposing endpoints for creating, updating, authenticating, and retrieving user data.
+    Internal Communication: Messaging or RPC for communicating with other services, such as Booking or Admin Services.
+
+### 6.1.1.3 Component Design Details
+
+    Programming Language: JavaScript with Node.js for efficient event-driven operations.
+    Frameworks and Libraries: Express.js for API server, JWT for authentication, Sequelize as ORM for database interactions.
+    Security: HTTPS for secure communication, OAuth2 for authorization, and Bcrypt for hashing.
+    Storage: PostgreSQL for relational data persistence.
+
+Recommended Diagram: Sequence Diagram to showcase the flow of user registration and login processes, and a Class Diagram for the internal structure.
+
+## 6.1.2 Component #2: Booking Service
+### 6.1.2.1 Design Overview
+
+![Booking Service Component Design](https://diagrams.helpful.dev/d/d:VSXMWbfG)
+
+The Booking Service is responsible for all booking-related activities, including flight search, reservation, and booking management.
+
+### 6.1.2.2 Component Interfaces
+
+    API Gateway: Receives requests from the front-end and routes them to appropriate services.
+    Service Communication: Uses synchronous RESTful calls or asynchronous messaging for flight data retrieval.
+
+### 6.1.2.3 Component Design Details
+
+    Programming Language: Python for its strong support for data manipulation and service integration.
+    Frameworks and Libraries: Flask for creating API endpoints, Requests for external API calls, SQLAlchemy for ORM.
+    Storage: MongoDB for flexible data storage of flight information, Redis for caching frequent searches.
+
+Recommended Diagram: Component Diagram to represent the architecture of the Booking Service and an ER Diagram for the database schema.
+
+### 6.1.3 Component #3: Flight Service
+### 6.1.3.1 Design Overview
+
+![Flight Services Component](https://diagrams.helpful.dev/d/d:kIvJ5ZNv)
+
+The Flight Service is a dedicated component that interfaces with external flight data providers to fetch, cache, and serve flight information based on user queries. It is optimized for high performance to handle the dynamic nature of real-time flight data.
+6.1.3.2 Component Interfaces
+
+    External API Interface: Connects with third-party flight data services to retrieve the latest flight information.
+    Internal API Endpoint: Exposes endpoints for the Booking Service to access flight data needed for user queries.
+
+### 6.1.3.3 Component Design Details
+
+    Programming Language: Go is chosen for this component due to its performance efficiency in handling concurrent requests and network operations, which is critical for the high throughput required by the Flight Service.
+    Caching Mechanism: Implements an in-memory data store like Redis to cache frequent flight queries and reduce latency.
+    Resiliency: Incorporates circuit breakers and retry mechanisms to handle potential API downtimes or network issues.
+    Storage: Utilizes MongoDB for storing flight data due to its schema-less nature, which allows for storing the heterogeneous structure of flight data from various external APIs.
+
+Recommended Diagram: A Sequence Diagram to illustrate the interaction between the Flight Service, external flight data APIs, and internal Booking Service. Additionally, a Deployment Diagram could be used to show how the Flight Service fits within the overall system architecture, demonstrating its connections to the database, caching layer, and other services.
+
+### 6.1.4 Component #4: Admin Service
+### 6.1.4.1 Design Overview
+
+![Admin Service Component Design](https://diagrams.helpful.dev/d/d:JD8dhtBe)
+
+The Admin Service is tailored for administrative purposes, delivering insights and analytics derived from user interactions and booking data. It facilitates the generation of reports and provides a dashboard for administrative tasks such as user management, system monitoring, and data analysis.
+
+### 6.1.4.2 Component Interfaces
+
+    Analytics API Interface: Enables querying of the User and Booking databases to generate reports and gain insights.
+    Monitoring Endpoint: Provides real-time data on system health, user activity, and performance metrics.
+    Admin Dashboard Interface: A secure portal where administrators can view reports, manage system settings, and perform other administrative tasks.
+
+### 6.1.4.3 Component Design Details
+
+    Programming Language: Python is selected for this component due to its extensive data processing libraries and capabilities for statistical analysis, which are ideal for generating insights and reports.
+    Data Analysis Libraries: Use of libraries such as Pandas for data manipulation, NumPy for numerical computations, and Matplotlib for generating charts and graphs.
+    Security: Secured access through OAuth2, ensuring that only authorized personnel can access the admin dashboard and data.
+    Storage: PostgreSQL is used for its advanced analytical functions, indexing, and full-text search capabilities, which facilitate complex queries by the Admin Service.
+
+Recommended Diagram: An Activity Diagram to detail the admin workflows, a Sequence Diagram to showcase the interaction patterns for report generation and monitoring, and a Component Diagram to demonstrate the Admin Service’s place within the system architecture and its connections to the databases.
+   
+
+
+ 
 
 ### 6.2 Data Storage Technology
 
