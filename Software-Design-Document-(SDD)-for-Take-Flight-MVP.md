@@ -117,7 +117,7 @@ These architectural strategies will underpin the development and operational pro
 High-level system layout, including major components and their interactions. 
 
 
-![TakeFlight MVP System Architecture](https://diagrams.helpful.dev/d/d:dGxxxhHS)
+![Solutions Architecture](https://diagrams.helpful.dev/d/d:ayJ4kvHO)
 
 ## 6. Detailed System Design
 
@@ -264,6 +264,8 @@ This Data Dictionary provides a foundation for understanding the data structure 
 
 ### 1. Level 0 DFD (Context Diagram):
 
+![Level 0 DFD (Context Diagram)](https://diagrams.helpful.dev/d/d:FiGJUyqv)
+
     System: Represented as a single process labelled "Take Flight System."
     External Entities:
         Users: Interact with the system for flight booking and information.
@@ -272,7 +274,10 @@ This Data Dictionary provides a foundation for understanding the data structure 
         Between Users and the Take Flight System: "Flight Search Requests," "User Authentication Data," "Flight Booking Requests," "Flight Data," and "Booking Confirmations."
         Between the Take Flight System and External Flight Data API: "Flight Information Requests" and "Flight Information Responses."
 
+
 ## 2. Level 1 DFD:
+
+![Level 1 DFD](https://diagrams.helpful.dev/d/d:SER5zwEZ)
 
     Processes:
         User Service: Manages user data and authentication.
@@ -290,7 +295,10 @@ This Data Dictionary provides a foundation for understanding the data structure 
     External Entities:
         Users and the External Flight Data API as described in the Level 0 DFD.
 
+
 ## 3. Level 2 DFD (For Flight Service as an example):
+
+![Level 2 Data Flow Diagram](https://diagrams.helpful.dev/d/d:iQHSOQNl)
 
     Processes Within Flight Service:
         Flight Data Retrieval: Responsible for communicating with the external API.
@@ -305,6 +313,7 @@ This Data Dictionary provides a foundation for understanding the data structure 
         Processed flight data is stored in the Flight Database and Flight Cache.
     External Entities:
         External Flight Data API.
+
 
 ## 9.3 Data Structures
 
