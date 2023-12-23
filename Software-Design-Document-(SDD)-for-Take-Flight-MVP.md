@@ -447,3 +447,58 @@ This section of the Software Design Document (SDD) for "Take Flight" MVP provide
 ### 11.7 Open Source Tooling Validation
 
     Tooling Reliability: The open-source tools selected (e.g., Prometheus, Grafana, Terraform) are widely adopted in the industry and have demonstrated reliability and community support.
+
+## 12. Component-Level Design
+
+In this section of the Software Design Document (SDD) for the "Take Flight" MVP, we delve into the design details of individual components. This includes a breakdown of the key functionalities, algorithms, state machines, and other specific design aspects of each microservice and system component.
+
+### 12.1 User Service
+
+    Functionality: Manages user registration, login, and profile management.
+    Key Algorithms:
+        User Authentication: Utilizes bcrypt for password hashing and comparison.
+        Session Management: Implements JWT for session token generation and validation.
+    State Management: Maintains user session states; transitions between logged-in and logged-out states.
+    Data Access: Interacts with the User Database using an ORM (Object-Relational Mapping) layer for data querying and manipulation.
+
+### 12.2 Flight Service
+
+    Functionality: Fetches and processes real-time flight data from external APIs.
+    Key Algorithms:
+        Data Transformation: Converts raw flight data from external APIs into a structured format suitable for the application.
+        Caching Mechanism: Implements a caching strategy to store recent flight queries and reduce API calls.
+    State Management: State is predominantly transient, with stateless interactions with the external API.
+    Data Access: Uses a NoSQL database (MongoDB) for storing and retrieving flight data.
+
+### 12.3 Booking Service
+
+    Functionality: Handles the flight booking process.
+    Key Algorithms:
+        Booking Workflow: Manages the sequence of steps involved in making a flight booking, including validation and transaction management.
+    State Management: Manages the state of a booking from initiation to confirmation.
+    Data Access: Communicates with the Booking Database for booking creation, updates, and retrieval.
+
+### 12.4 Admin Service
+
+    Functionality: Provides administrative insights and analytics.
+    Key Algorithms:
+        Analytics Processing: Aggregates and processes data from various services to generate insights and reports.
+    State Management: Primarily stateless; focused on data retrieval and processing.
+    Data Access: Interacts with multiple databases to gather necessary data for analytics.
+
+### 12.5 API Gateway
+
+    Functionality: Routes requests to appropriate microservices, and implements load balancing and security measures.
+    Routing Logic: Determines the target microservice for each incoming request.
+    Security Mechanisms: Includes rate limiting and request validation to protect the microservices.
+
+### 12.6 CI/CD Pipeline with GitHub Actions
+
+    Workflow Design: Configured to automate the build, test, and deploy process.
+    Automated Testing: Incorporates unit and integration tests in the pipeline.
+
+### 12.7 Monitoring with Grafana & Prometheus
+
+    Data Collection: Prometheus collects metrics from each microservice.
+    Dashboard Design: Grafana dashboards are configured to display key metrics in an intuitive format.
+
