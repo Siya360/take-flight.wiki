@@ -113,4 +113,5 @@ These architectural strategies will underpin the development and operational pro
 ## 5. System Architecture
 High-level system layout, including major components and their interactions. 
 
-![image](https://github.com/Siya360/take-flight/assets/5731108/59dbaea8-4f66-47d6-bacf-47dc14998e91)
+
+![TakeFlight MVP System Architecture](https://diagrams.helpful.dev/d/d:dGxxxhHS)
