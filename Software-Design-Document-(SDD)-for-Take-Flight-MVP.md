@@ -347,5 +347,9 @@ User Service Data Structures:
         timestamp (DateTime): Time when the activity occurred.
         details (String): Detailed description of the activity.
 
+**Explanation**
+
+Each microservice in the "Take Flight" system has its own set of data structures, which are tailored to its specific functionality. These structures define the shape and form of data, ensuring that each part of the system can effectively store, process, and transmit information. Understanding these data structures is crucial for developers working on or interfacing with different parts of the system, as it allows for consistent data handling and integration across services.
+
 
 
