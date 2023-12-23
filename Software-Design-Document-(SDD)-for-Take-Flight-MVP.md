@@ -560,3 +560,49 @@ _In this section of the Software Design Document (SDD) for the "Take Flight" MVP
 
 _The UI design focuses on providing a seamless and engaging user experience. Each screen is designed to be intuitive and functional, with a clear control flow that guides the user through their interactions with the application. The use of Material-UI ensures a modern and cohesive appearance across all screens and components._
 
+## 14. Dependencies
+
+In this section of the Software Design Document (SDD) for the "Take Flight" MVP, we outline the dependencies that the project has on other projects, external libraries, frameworks, APIs, and any other external factors. Understanding these dependencies is crucial for successful development and deployment of the system.
+
+### 14.1 External Libraries and Frameworks
+
+    React: For building the user interface of the web application.
+    Material-UI: UI framework used in conjunction with React for the frontend design.
+    Node.js: The runtime environment for executing JavaScript on the server side.
+    Express.js: Web application framework for Node.js, used in building the API backend.
+    MongoDB: The NoSQL database used for storing flight data.
+    PostgreSQL: SQL database for storing user and booking data.
+    Docker: Containerization platform used to package and deploy services.
+    Kubernetes: Container orchestration tool used for managing microservices.
+    Prometheus & Grafana: For monitoring and visualizing metrics from the application.
+
+### 14.2 External Flight Data API
+
+    Dependency: The Flight Service relies on external APIs to fetch real-time flight data.
+    Factors: Availability and reliability of these APIs, adherence to their rate limits, and response structure.
+
+### 14.3 CI/CD Tools
+
+    GitHub Actions: Used for continuous integration and deployment processes.
+    Dependency: Relies on GitHub's infrastructure and availability.
+
+### 14.4 Development Tools
+
+    Git: Version control system.
+    GitHub: Platform for hosting the code repository and managing version control.
+    Various NPM Packages: Specific dependencies for Node.js and React development, such as axios, bcrypt, jsonwebtoken, etc.
+
+### 14.5 Hosting and Cloud Services
+
+    Potential Cloud Service Providers: For hosting databases, application servers, and other necessary services. Dependencies include the availability and pricing models of these services.
+    Docker Hub: For storing and managing Docker images.
+
+### 14.6 Compliance and Regulations
+
+    Data Protection Laws: Compliance with the Protection of Personal Information Act (POPI Act) in South Africa, along with GDPR, CCPA, or other relevant data protection regulations based on user geography.
+    POPI Act Considerations: Ensuring the handling of personal information complies with South African law, including aspects of data storage, processing, and user consent.
+
+### 14.7 Internet and Web Browsers
+
+    Web Browser Compatibility: The application's front-end design and functionality depend on its compatibility with major web browsers.
+
