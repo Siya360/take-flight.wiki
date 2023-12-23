@@ -127,108 +127,350 @@ High-level system layout, including major components and their interactions.
 ### 6.1.1 Component #1: User Service
 ### 6.1.1.1 Design Overview
 
-![User Service Component](https://diagrams.helpful.dev/d/d:T8jQGTfB)
+![User Service Component Design](https://diagrams.helpful.dev/d/d:t4GVkC1H)
 
-The User Service handles all operations related to user management. It provides endpoints for user registration, authentication, profile management, and preferences.
+The User Service is central to user management within the "Take Flight" application. It's responsible for handling user registration, authentication, profile management, and storing user preferences. Its design is driven by principles of Domain-Driven Design (DDD) to ensure the model aligns closely with the domain of user management.
 
 ### 6.1.1.2 Component Interfaces
 
-    RESTful API Endpoints: Exposing endpoints for creating, updating, authenticating, and retrieving user data.
-    Internal Communication: Messaging or RPC for communicating with other services, such as Booking or Admin Services.
+    RESTful API Endpoints: Provides endpoints for creating, updating, authenticating, and retrieving user data in a stateless manner, conforming to the REST architectural style.
+    Internal Communication: Utilizes asynchronous messaging, like RabbitMQ or Kafka, or RPC where necessary for efficient communication with other services, such as Booking or Admin Services, ensuring loose coupling and high cohesion.
 
 ### 6.1.1.3 Component Design Details
 
-    Programming Language: JavaScript with Node.js for efficient event-driven operations.
-    Frameworks and Libraries: Express.js for API server, JWT for authentication, Sequelize as ORM for database interactions.
-    Security: HTTPS for secure communication, OAuth2 for authorization, and Bcrypt for hashing.
-    Storage: PostgreSQL for relational data persistence.
+    Programming Language: Utilizes JavaScript with Node.js, capitalizing on its non-blocking I/O for responsive event-driven operations suited to handling user interactions.
+    Frameworks and Libraries: Leverages Express.js for crafting the API server, Passport.js with JWT for secure token-based authentication, and Sequelize ORM for robust database interactions.
+    Security: Employs HTTPS to ensure all communication is secure, integrates OAuth2 standards for robust authorization, and uses Bcrypt for secure password hashing.
+    Storage: Employs PostgreSQL, a powerful relational database, to maintain user data with transactional integrity and support for complex queries.
+    Design Pattern: Adopts the Repository pattern for data access, isolating the logic of accessing the database from the business logic, and the Module pattern for structuring the codebase, promoting encapsulation and namespace management.
+    Naming Conventions: Follows camelCase for naming variables and functions, aligning with JavaScript conventions, and PascalCase for classes and constructor functions.
 
-Recommended Diagram: Sequence Diagram to showcase the flow of user registration and login processes, and a Class Diagram for the internal structure.
+**Recommended Diagrams:**
 
-## 6.1.2 Component #2: Booking Service
+    Sequence Diagram: To visualize the flow of user registration, authentication, and profile updates.
+    Class Diagram: To detail the structure of the User Service, including models, controllers, and repositories.
+
+_By adhering to these design principles, the User Service will be maintainable, scalable, and able to adapt to new requirements or changes in the domain. The alignment with DDD principles also ensures that the software design remains closely coupled with the business context, providing a shared language for developers and stakeholders._
+
+### 6.1.2 Component #2: Booking Service
 ### 6.1.2.1 Design Overview
 
-![Booking Service Component Design](https://diagrams.helpful.dev/d/d:VSXMWbfG)
+![Booking Service Component Design](https://diagrams.helpful.dev/d/d:HQgwkfIR)
 
-The Booking Service is responsible for all booking-related activities, including flight search, reservation, and booking management.
+The Booking Service is the core component managing all flight booking-related functionalities in the "Take Flight" application. It orchestrates flight search, reservation processing, and booking management, ensuring seamless integration between user actions and the flight data.
 
 ### 6.1.2.2 Component Interfaces
 
-    API Gateway: Receives requests from the front-end and routes them to appropriate services.
-    Service Communication: Uses synchronous RESTful calls or asynchronous messaging for flight data retrieval.
+    API Gateway Interaction: Interacts with the API Gateway, which serves as the entry point for all front-end requests, ensuring secure and efficient routing to the Booking Service.
+    Service Communication: Employs both synchronous RESTful API calls for immediate data retrieval and asynchronous messaging (perhaps using a message broker like RabbitMQ) for longer-running tasks like booking confirmations or updates.
 
 ### 6.1.2.3 Component Design Details
 
-    Programming Language: Python for its strong support for data manipulation and service integration.
-    Frameworks and Libraries: Flask for creating API endpoints, Requests for external API calls, SQLAlchemy for ORM.
-    Storage: MongoDB for flexible data storage of flight information, Redis for caching frequent searches.
+    Programming Language: Python, chosen for its robust data handling capabilities and ease of integration with various APIs and services.
+    Frameworks and Libraries: Flask is used for its simplicity and effectiveness in creating lightweight API endpoints. The Requests library handles HTTP requests to external flight data APIs, and SQLAlchemy provides an ORM layer for database interactions.
+    Security and Data Protection: Implements secure API practices and employs necessary measures to protect sensitive booking data.
+    Storage: MongoDB is used to store flight booking data, capitalizing on its flexible schema for handling the diverse structure of flight data. Redis serves as a caching layer to optimize the performance of frequent flight searches.
+    Design Patterns: The Service Locator pattern is used to manage the discovery of service instances, and the Factory Method pattern is employed in creating instances of complex objects within the service.
+    Naming Conventions: Adopts snake_case for naming variables and functions, following Python's naming conventions. Class names are in PascalCase.
 
-Recommended Diagram: Component Diagram to represent the architecture of the Booking Service and an ER Diagram for the database schema.
+**Recommended Diagrams:**
+
+    Component Diagram: To demonstrate how the Booking Service fits within the broader system architecture, showing its connections with the database, caching layer, and external APIs.
+    Entity-Relationship Diagram (ERD): To depict the MongoDB schema and relationships, focusing on how flight bookings are structured and stored.
+
+_By adhering to these design choices, the Booking Service will effectively manage the complex workflows of booking processing while ensuring scalability, maintainability, and seamless integration with other components of the "Take Flight" system. The use of Python and its associated libraries and frameworks supports the heavy lifting required for data manipulation and service integration, which are critical for the booking functionalities._
 
 ### 6.1.3 Component #3: Flight Service
 ### 6.1.3.1 Design Overview
 
-![Flight Services Component](https://diagrams.helpful.dev/d/d:kIvJ5ZNv)
+![Flight Service Component Design](https://diagrams.helpful.dev/d/d:VguVbTY9)
 
-The Flight Service is a dedicated component that interfaces with external flight data providers to fetch, cache, and serve flight information based on user queries. It is optimized for high performance to handle the dynamic nature of real-time flight data.
-6.1.3.2 Component Interfaces
+The Flight Service is crucial for aggregating and managing flight data. It acts as a liaison between external flight data providers and the application, ensuring users have access to the most up-to-date and accurate flight information. The service is designed to handle high volumes of data and traffic, with a focus on performance and reliability.
 
-    External API Interface: Connects with third-party flight data services to retrieve the latest flight information.
-    Internal API Endpoint: Exposes endpoints for the Booking Service to access flight data needed for user queries.
+### 6.1.3.2 Component Interfaces
+
+    External API Interface: This interface handles the integration with various third-party flight data APIs, retrieving a wide range of flight details.
+    Internal API Endpoint: It provides a set of endpoints used by the Booking Service for querying flight information. These endpoints are optimized for efficient retrieval of data based on user search criteria.
 
 ### 6.1.3.3 Component Design Details
 
-    Programming Language: Go is chosen for this component due to its performance efficiency in handling concurrent requests and network operations, which is critical for the high throughput required by the Flight Service.
-    Caching Mechanism: Implements an in-memory data store like Redis to cache frequent flight queries and reduce latency.
-    Resiliency: Incorporates circuit breakers and retry mechanisms to handle potential API downtimes or network issues.
-    Storage: Utilizes MongoDB for storing flight data due to its schema-less nature, which allows for storing the heterogeneous structure of flight data from various external APIs.
+    Programming Language: Go (Golang) is selected for its superior performance in concurrent processing and network communication, making it ideal for handling high-frequency requests and large volumes of data.
+    Caching Mechanism: Redis, an in-memory data store, is implemented to cache common flight queries. This greatly reduces response times and minimizes unnecessary external API calls.
+    Resiliency Patterns: Circuit breakers and retry mechanisms are integrated to enhance the system’s resilience, ensuring stability and continuity in case of external API failures or network issues.
+    Storage Solution: MongoDB is employed for its flexible, schema-less design, which is well-suited for storing the varied and dynamic structure of flight data. It provides the necessary scalability and agility to handle changes in data models from different external sources.
+    Design Patterns: Utilizes the Adapter pattern for external API communications, ensuring that the Flight Service can interact with various APIs in a uniform manner. The Observer pattern is used to update the cache and internal systems in response to new data.
+    Naming Conventions: Consistently uses camelCase for variable and function naming, in line with Go’s naming conventions, and PascalCase for struct and interface names.
 
-Recommended Diagram: A Sequence Diagram to illustrate the interaction between the Flight Service, external flight data APIs, and internal Booking Service. Additionally, a Deployment Diagram could be used to show how the Flight Service fits within the overall system architecture, demonstrating its connections to the database, caching layer, and other services.
+**Recommended Diagrams:**
+
+    Sequence Diagram: To illustrate the dynamic interaction and data flow between the Flight Service, external APIs, and the Booking Service, detailing the process from data fetching to user response.
+    Deployment Diagram: To visualize the deployment architecture of the Flight Service, showing how it’s distributed across the infrastructure, its interaction with the database and caching layer, and how it integrates with other services in the system.
+
+_This design ensures that the Flight Service is both efficient and robust, capable of handling real-time data processing demands while providing a scalable and flexible solution for flight data management. The use of Go and the selected architectural patterns support high throughput and resilient service operation, crucial for the dynamic nature of flight data._
 
 ### 6.1.4 Component #4: Admin Service
 ### 6.1.4.1 Design Overview
 
-![Admin Service Component Design](https://diagrams.helpful.dev/d/d:JD8dhtBe)
+![Admin service component design](https://diagrams.helpful.dev/d/d:qpDv83sk)
 
-The Admin Service is tailored for administrative purposes, delivering insights and analytics derived from user interactions and booking data. It facilitates the generation of reports and provides a dashboard for administrative tasks such as user management, system monitoring, and data analysis.
+The Admin Service is an essential backend component designed for administrative oversight and data analytics. It centralizes control over the application, offering a comprehensive suite of tools for data analysis, system monitoring, and administrative management. The service is structured to provide deep insights into user behaviour and system performance, aiding in strategic decision-making and operational efficiency.
 
 ### 6.1.4.2 Component Interfaces
 
-    Analytics API Interface: Enables querying of the User and Booking databases to generate reports and gain insights.
-    Monitoring Endpoint: Provides real-time data on system health, user activity, and performance metrics.
-    Admin Dashboard Interface: A secure portal where administrators can view reports, manage system settings, and perform other administrative tasks.
+    Analytics API Interface: This interface is responsible for facilitating complex data queries and generating analytical reports from the User and Booking databases. It allows administrators to gain valuable insights into user patterns and system efficiency.
+    Monitoring Endpoint: Provides real-time monitoring capabilities, delivering critical information on system health, user activity, and various performance metrics.
+    Admin Dashboard Interface: Acts as a central hub for administrators, featuring tools for report generation, system setting adjustments, user management tasks, and overall application oversight.
 
 ### 6.1.4.3 Component Design Details
 
-    Programming Language: Python is selected for this component due to its extensive data processing libraries and capabilities for statistical analysis, which are ideal for generating insights and reports.
-    Data Analysis Libraries: Use of libraries such as Pandas for data manipulation, NumPy for numerical computations, and Matplotlib for generating charts and graphs.
-    Security: Secured access through OAuth2, ensuring that only authorized personnel can access the admin dashboard and data.
-    Storage: PostgreSQL is used for its advanced analytical functions, indexing, and full-text search capabilities, which facilitate complex queries by the Admin Service.
+    Programming Language: Python, chosen for its prowess in data manipulation and analysis. Its rich ecosystem of libraries makes it ideal for handling complex data analytics tasks.
+    Data Analysis Libraries: Incorporates Pandas for sophisticated data manipulation, NumPy for high-level numerical computations, and Matplotlib for creating a variety of static, animated, and interactive visualizations.
+    Security: Employs OAuth2 for robust security, ensuring that administrative functionalities are accessible only to authenticated and authorized personnel.
+    Storage and Data Handling: Utilizes PostgreSQL for its powerful data processing capabilities, particularly its advanced analytical functions, efficient indexing, and full-text search functionalities. This aligns well with the analytical nature of the Admin Service.
+    Design Patterns and Practices: Adopts the Singleton pattern for database connections to ensure efficient resource usage. The Command pattern is used for handling different administrative actions, allowing for flexible and extendable command execution.
+    Naming Conventions: Follows Python’s PEP 8 guidelines, using snake_case for variables and functions, and PascalCase for class names.
 
-Recommended Diagram: An Activity Diagram to detail the admin workflows, a Sequence Diagram to showcase the interaction patterns for report generation and monitoring, and a Component Diagram to demonstrate the Admin Service’s place within the system architecture and its connections to the databases.
-   
+**Recommended Diagrams:**
 
+    Activity Diagram: To map out the admin workflows and processes, providing a clear view of the operational logic and tasks that can be performed through the Admin Service.
+    Sequence Diagram: To showcase the interaction patterns during report generation, data querying, and system monitoring, illustrating how the Admin Service communicates with the databases and other components.
+    Component Diagram: To demonstrate the Admin Service’s integration within the overall system architecture, highlighting its interactions with the databases and other microservices.
 
+_The design of the Admin Service in Python, along with its specialized data analysis libraries and security measures, ensures a powerful, secure, and efficient platform for administrative tasks. Its integration with PostgreSQL leverages the database's analytical strengths, while the chosen design patterns and naming conventions promote clarity and maintainability in the codebase._
+
+## 6.2 Database Design
+
+The database design for the "Take Flight" application strategically utilizes both PostgreSQL and MongoDB to leverage their respective strengths in handling different aspects of the application's data needs.
+
+### 6.2.1 Database #1: User Database (PostgreSQL)
+### 6.2.1.1 Design Overview
+
+![UserDatabaseDiagram](https://diagrams.helpful.dev/d/d:NU9Rkxss)
+
+The User Database is designed to securely manage user credentials, profiles, and preferences. It is optimized for handling transactional data, ensuring data integrity and consistency.
+
+### 6.2.1.2 Database Schema
+
+    Users Table: Contains user information such as username, email, hashed password, and personal details.
+    Roles Table: Defines various user roles to manage access control and permissions.
+    Permissions Table: Lists permissions assigned to each role.
+    UserPreferences Table: Stores individual user settings and preferences.
+
+The schema emphasizes relational integrity, with foreign keys ensuring associations between different entities like users and their roles.
+
+### 6.2.1.3 Database Design Details
+
+    Normalization: The schema is normalized to reduce data redundancy, enhancing data integrity and consistency.
+    Indexing: Key columns like email or username are indexed to speed up query performance, particularly for login operations and profile queries.
+    Security Measures: The database design includes measures to protect sensitive user data, including the use of encrypted fields for passwords.
+
+Recommended Diagram: An Entity-Relationship Diagram (ERD) to depict the relational structure of the User Database, showing the relationships and constraints among the various tables.
+
+### 6.2.2 Database #2: Booking Database (MongoDB)
+### 6.2.2.1 Design Overview
+
+![BookingDatabaseDesign](https://diagrams.helpful.dev/d/d:vaTd2RY6)
+
+The Booking Database is responsible for managing all aspects related to flight bookings, transaction logs, and user itineraries. It leverages MongoDB’s flexibility to accommodate the diverse and dynamic nature of booking data.
+
+### 6.2.2.2 Database Schema
+
+    Bookings Collection: Stores details about user bookings, including flight information, dates, and user details.
+    Flights Collection: Contains flight data fetched from external APIs, including schedules, pricing, and availability.
+    Transactions Collection: Records transaction logs for each booking.
+
+The schema is designed to be flexible, accommodating the variable structure of flight data and booking details.
+
+### 6.2.2.3 Database Design Details
+
+    Schema-less Design: The collections do not adhere to a strict schema, allowing for flexibility in storing diverse flight and booking data.
+    Indexing: Strategic indexing is applied to improve query performance, especially for frequent searches and retrieval operations related to bookings and flights.
+
+Recommended Diagram: A NoSQL Schema Diagram illustrating the document-based structure of the Booking Database, highlighting key fields and document structures within collections.
+
+### 6.2.3 Database #3: Flight Database (MongoDB)
+### 6.2.3.1 Design Overview
+
+![FlightDatabaseDesign](https://diagrams.helpful.dev/d/d:jNUHshEW)
+
+The Flight Database is specifically tailored to handle the dynamic and diverse nature of real-time flight data. It's a critical component for the Flight Service, focusing on storing and efficiently retrieving flight information. Utilizing MongoDB, this database is designed to handle high volumes of data with varying structures, coming from different external flight data APIs.
+
+### 6.2.3.2 Database Schema
+
+    Flights Collection: This primary collection stores detailed information about flights, including carrier details, departure and arrival times, prices, and seat availability. The structure of documents in this collection can vary widely, reflecting the diverse nature of data received from external APIs.
+    Airports Collection: Contains information about airports, including IATA codes, location details, and airport facilities.
+    Airlines Collection: Holds data about various airlines, such as airline names, logos, and operational regions.
+    Cache Collection: Used for temporarily storing frequently accessed flight data to improve performance and reduce API calls.
+
+The schema-less nature of MongoDB is particularly advantageous in accommodating the varied formats and types of data associated with different airlines and flights.
+
+### 6.2.3.3 Database Design Details
+
+    Flexibility in Data Modeling: The flexible, document-oriented model of MongoDB allows the Flight Database to store complex and varied flight data efficiently.
+    Indexing and Performance Optimization: Strategic indexing on key fields like flight numbers, dates, and airport codes to ensure high-performance data retrieval, which is crucial for real-time flight searches.
+    Data Aggregation and Querying: MongoDB's powerful aggregation framework is leveraged to perform complex queries and aggregations, essential for generating flight schedules and pricing insights.
+    Scalability: Designed for scalability, the database can handle growth in data volume as the number of flights and airlines in the system increases.
+
+Recommended Diagram: A Document-Oriented Schema Diagram, showcasing the structure of collections and documents within the Flight Database. The diagram should highlight how different pieces of flight information are organized and related to each other.
  
+## 6.3 Interface Design
 
-### 6.2 Data Storage Technology
+### 6.3.1 Interface #1: Public API (RESTful API)
 
-    PostgreSQL and MongoDB: As mentioned above, these are used based on the specific needs of each service.
+### 6.3.1.1 Design Overview
 
-### 6.3 API Gateway
+![InterfaceDesignPublicRestAPI](https://diagrams.helpful.dev/d/d:xvVbXPWq)
 
-    Responsibility: Route requests to appropriate microservices, handle load balancing, and implement security measures like rate limiting.
+The Public API is a crucial interface that enables seamless interaction between the frontend and mobile applications and the backend services of the "Take Flight" system. This RESTful API ensures standardized communication and data exchange across different parts of the application.
 
-### 6.4 DevOps Integration
+### 6.3.1.2 Interface Details
 
-    CI/CD: GitHub Actions for automating deployment workflows.
-    Containerization: Docker for creating isolated environments for each service.
-    Orchestration: Kubernetes for managing container deployment and scaling.
+    Documentation and Specification: The API is thoroughly documented and specified using tools like Swagger or OpenAPI. This approach not only ensures clarity in API usage but also facilitates client SDK generation and interactive documentation for developers.
+    REST Principles: Adheres to RESTful principles, providing a stateless interaction model with well-defined HTTP methods (GET, POST, PUT, DELETE) for different operations.
+    Versioning: Implements API versioning to manage changes and maintain backward compatibility.
+    Security: Integrates security protocols such as OAuth2 for authentication and authorization, and employs HTTPS for secure data transmission.
 
-## 7. Human Interface Design
+Recommended Diagram: An API Blueprint or OpenAPI Visualization to effectively document and showcase the API's endpoints, request-response cycles, and the structure of data exchange.
 
-    Front-end: Developed using React, employing responsive design principles.
-    Design Framework: Material-UI for consistent and modern UI components.
+### 6.3.2 Interface #2: Internal Messaging System
+### 6.3.2.1 Design Overview
+
+[https://diagrams.helpful.dev/d/d:xvVbXPWq](InternalMSSytem)
+
+The Internal Messaging System is designed to facilitate asynchronous communication among different microservices in the "Take Flight" architecture. This system is key to achieving decoupled data sharing and streamlined processing across services.
+
+### 6.3.2.2 Interface Details
+
+    Message Queues and Topics: Utilizes message queues or topics to enable an event-driven architecture, allowing services to publish and subscribe to relevant events and data changes.
+    Protocols: Employs messaging protocols like AMQP (Advanced Message Queuing Protocol) or MQTT (Message Queuing Telemetry Transport) to ensure reliable and efficient message delivery.
+    Scalability and Fault Tolerance: The messaging system is designed for high scalability and fault tolerance, ensuring that it can handle increasing loads and recover gracefully from failures.
+    Inter-service Communication: Facilitates loose coupling between services, allowing each service to operate independently while still communicating effectively.
+
+**Recommended Diagram:** A Sequence Diagram or Communication Diagram to illustrate the flow of messages between different microservices, depicting how data and events are propagated through the system.
+
+_These interface designs are critical in ensuring that the "Take Flight" application functions as a cohesive, scalable, and maintainable system. The Public API provides a standardized gateway for external interactions, while the Internal Messaging System underpins the microservices architecture, enabling efficient and reliable inter-service communication._
+
+## 6.3 API Gateway
+
+The API Gateway in the "Take Flight" system plays a pivotal role in managing and directing the flow of requests between clients and various microservices. It acts as a single entry point, simplifying the client-side logic and providing a unified interface to the backend services.
+
+### 6.3.1 API Gateway Overview
+
+![API Gateway Design Overview](https://diagrams.helpful.dev/d/d:UDHEiCWr)
+
+### 6.3.1.1 Design Overview
+
+![API GatewayDiagram](https://diagrams.helpful.dev/d/d:AjGpRoZ9)
+
+The API Gateway is designed to handle a multitude of responsibilities that are crucial for both the performance and security of the application. It streamlines communication, enhances security, and ensures efficient load management across the system.
+
+### 6.3.1.2 Gateway Responsibilities
+
+    Request Routing: Directs incoming requests to the appropriate microservices based on the request path, method, and other criteria.
+    Load Balancing: Distributes incoming network traffic across multiple backend services to ensure scalability and reliability. This can involve algorithms like round-robin, least connections, or IP-hash.
+    Security Measures:
+        Rate Limiting: Prevents overuse and abuse of the API by limiting the number of requests a user can make in a given time frame.
+        Authentication and Authorization: Verifies user identities and ensures they have permission to access certain endpoints or data.
+        Cross-Origin Resource Sharing (CORS): Manages cross-origin requests, enabling secure communication between different domains.
+    Caching: Temporarily stores popular responses to reduce the load on backend services and improve response times for frequently requested data.
+    API Version Management: Handles different versions of the API to support backward compatibility and smooth transitions during updates.
+
+### 6.3.1.3 Technology and Implementation
+
+    Technology Stack: Commonly implemented using robust and high-performance platforms like NGINX, Apache, or dedicated solutions like Kong, Zuul, or AWS API Gateway.
+    Microservices Integration: Configured to work seamlessly with the underlying microservices architecture, allowing for flexible and dynamic routing, service discovery, and failover mechanisms.
+    Monitoring and Logging: Incorporates tools for real-time monitoring of traffic, performance metrics, and logging for troubleshooting and analysis.
+
+Recommended Diagrams:
+
+    Component Diagram: To illustrate how the API Gateway fits within the overall architecture, showing its interaction with client applications and backend services.
+    Sequence Diagram: To depict the flow of a typical request through the API Gateway, demonstrating how it routes requests, handles load balancing, and applies security measures.
+
+The API Gateway's comprehensive design ensures it effectively manages the critical aspects of traffic handling, security, and service orchestration. Its strategic position at the forefront of the application makes it an essential component for maintaining the operational integrity and efficiency of the "Take Flight" system.
+
+## 6.4 DevOps Integration
+
+The DevOps integration for the "TakeFlight" application is structured to ensure seamless, automated, and scalable software development and deployment processes. Key components of this integration include Continuous Integration/Continuous Deployment (CI/CD), containerization, and orchestration, each playing a crucial role in the application lifecycle management.
+
+### 6.4.1 CI/CD: GitHub Actions
+### 6.4.1.1 Overview
+
+![GitHub Actions Diagram](https://diagrams.helpful.dev/d/d:C5qgPfPm)
+
+GitHub Actions is utilized as the primary tool for CI/CD in the "TakeFlight" project. It automates the software development workflows, enabling consistent and efficient building, testing, and deployment processes.
+
+### 6.4.1.2 Implementation Details
+
+    Automated Testing: On every commit, automated tests are run to ensure code integrity and detect issues early in the development cycle.
+    Build Automation: Automatically compiles and builds the application, ensuring that the software is consistently in a deployable state.
+    Deployment Pipelines: Customizable deployment pipelines are set up for different environments (staging, production), facilitating automated deployment upon successful build and test completion.
+    Workflow Customization: Complex workflows are configured to handle different scenarios, such as branch-specific actions, release creation, and hotfix deployments.
+
+Recommended Diagram: Workflow Diagram to visualize the CI/CD pipelines and processes, detailing the steps from code commit to deployment.
+
+### 6.4.2 Containerization: Docker
+### 6.4.2.1 Overview
+
+![DockerContainerDiagram](https://diagrams.helpful.dev/d/d:ACaVVuef)
+
+Docker is chosen for containerization, providing a consistent and isolated environment for each microservice in the "TakeFlight" application.
+
+### 6.4.2.2 Implementation Details
+
+    Containerized Microservices: Each microservice is encapsulated in a Docker container, ensuring environment consistency and reducing discrepancies between development, testing, and production environments.
+    Image Management: Docker images are built for each microservice, containing all necessary dependencies. These images are stored in a registry for deployment.
+    Local Development: Docker facilitates local development and testing, allowing developers to run services that mimic the production environment closely.
+
+Recommended Diagram: Docker Configuration Diagram showing the container setup for each microservice, including the base images, configurations, and linked services.
+
+### 6.4.3 Orchestration: Kubernetes
+### 6.4.3.1 Overview
+
+![KubernettesDiagram](https://diagrams.helpful.dev/d/d:tAdXWAku)
+
+Kubernetes is the orchestration tool of choice, responsible for managing and scaling the containerized microservices of the "TakeFlight" application.
+
+### 6.4.3.2 Implementation Details
+
+    Service Management: Kubernetes manages the deployment, scaling, and operation of microservice containers across clusters of hosts.
+    Load Balancing and Scaling: It automatically handles load balancing and scaling of services based on traffic and resource utilization.
+    Self-healing Capabilities: Kubernetes provides resiliency by automatically replacing failed containers, rolling out new versions without downtime, and maintaining service health.
+    Configuration and Secret Management: Manages configuration and secrets, allowing for secure and dynamic updates to the application without the need to rebuild containers.
+
+Recommended Diagram: Kubernetes Cluster Diagram showing the arrangement of pods, services, deployments, and other Kubernetes resources, illustrating how the application is orchestrated in a clustered environment.
+
+7. Human Interface Design
+
+The Human Interface Design for the "TakeFlight" application focuses on creating a user-friendly, intuitive, and aesthetically pleasing front-end interface. It leverages modern web technologies and design frameworks to ensure a responsive and engaging user experience.
+7.1 Front-end Development
+7.1.1 Overview
+
+The front-end of the "TakeFlight" application is developed using React, a popular JavaScript library for building user interfaces, especially SPA (Single Page Applications). React's component-based architecture allows for the creation of reusable UI components, facilitating efficient development and maintenance.
+7.1.2 Design and Implementation
+
+    Responsive Design: The interface is designed to be responsive, ensuring that the application is accessible and usable on a wide range of devices, from desktops to smartphones.
+    Component-based Structure: UI components are modular, allowing for isolated development and testing, which enhances the overall development process.
+    State Management: Utilizes state management libraries (such as Redux or Context API) to handle application state, ensuring smooth data flow and reactivity.
+
+## 7.2 Design Framework: Material-UI
+
+### 7.2.1 Overview
+
+![MaterialUI Framework](https://diagrams.helpful.dev/d/d:KrELk1Zq)
+
+Material-UI, a popular React UI framework, is used to implement Google's Material Design principles. It provides a set of pre-designed components and tools that help in building a consistent and visually appealing interface.
+
+### 7.2.2 Application in "TakeFlight"
+
+    UI Consistency: Material-UI components are used to maintain a consistent look and feel across the application, adhering to Material Design guidelines.
+    Customization: Material-UI is highly customizable, allowing the styling of components to align with the "TakeFlight" branding and design requirements.
+    Interactivity and Animation: Material-UI components come with built-in animations and interactive elements, enhancing user engagement and experience.
+
+Recommended Diagrams:
+
+    Wireframes: Early-stage wireframes to outline the basic layout and user flow within the application.
+    Mockups: High-fidelity mockups showing detailed design elements, colours, and component structure.
+    Component Diagrams: Visual representations of the component hierarchy and relationships, particularly useful for illustrating how reusable components are organized and interact.
 
 ## 8. Resource Estimates
 
