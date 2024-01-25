@@ -108,7 +108,7 @@ Once the API specifications, documentation, and initial testing with Postman are
         Conduct regular code reviews to maintain code quality and consistency.
         Perform rigorous testing to ensure that the API meets security, performance, and reliability standards.
 
-   ** Final Integration and Deployment:**
+    **Final Integration and Deployment:**
         Integrate the API with the front-end application.
         Deploy the API to a production environment.
         Monitor API performance and address any post-deployment issues.
