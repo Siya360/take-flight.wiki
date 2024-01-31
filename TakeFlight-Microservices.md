@@ -1,4 +1,4 @@
-Overview of the ten services for TakeFlight, including suggested tools/frameworks for API Design, API Documentation, API Development, and API Testing/Management, along with reasoning for each choice:
+An overview of the ten services for TakeFlight, including suggested tools/frameworks for API Design, API Documentation, API Development, and API Testing/Management, along with reasoning for each choice:
 
     flightService:
         Name: flightService
