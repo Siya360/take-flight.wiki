@@ -86,7 +86,7 @@ This mock endpoint for future development ensures that the structures defined fo
 
 This API design document serves as a contract that outlines how your API behaves, what it expects, and what it returns. It's a critical guide for front-end developers to understand how to integrate with the back end, and for back-end developers to know how to implement the API's functionality. The design-first approach allows for these stakeholders to work in parallel and ensures consistency across different parts of the application.
 
-Here is a breakdown of each section:
+## # To highlight TakeFlight API **_Scalability_**; Here is a breakdown of each section:
 
     OpenAPI Specification Version:
         openapi: '3.0.0': Indicates the OpenAPI Specification (OAS) version used for the document.
