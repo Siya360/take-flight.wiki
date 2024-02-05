@@ -126,3 +126,5 @@ This API design document serves as a contract that outlines how your API behaves
 The TakeFlight API design ensures clarity, ease of use, and forward compatibility. The use of placeholders and dummy endpoints reflects a scalable design approach, allowing for future extensions and modifications without significant overhauls to the existing structure. 
 
 I have achieved 'Scalability' in this API design by keeping the design modular, with a clear separation of concerns and the use of reusable components, which the OpenAPI Specification supports well.
+
+TakeFlight public API URL: https://app.swaggerhub.com/apis/SIYA360_1/Take-Flight-API/1.0.0
