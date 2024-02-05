@@ -85,3 +85,44 @@ I've implemented headers to manage rate limiting and provide information on when
 This mock endpoint for future development ensures that the structures defined for booking-related operations don't cause validation errors.
 
 This API design document serves as a contract that outlines how your API behaves, what it expects, and what it returns. It's a critical guide for front-end developers to understand how to integrate with the back end, and for back-end developers to know how to implement the API's functionality. The design-first approach allows for these stakeholders to work in parallel and ensures consistency across different parts of the application.
+
+Here is a breakdown of each section:
+
+    OpenAPI Specification Version:
+        openapi: '3.0.0': Indicates the OpenAPI Specification (OAS) version used for the document.
+
+    API Information:
+        info: Provides metadata about the API such as the version (version), title (title), and a detailed description (description) of what the API does.
+
+    Servers:
+        servers: Lists all the servers (URLs) where the API is accessible, including a description for each. This allows for different environments, such as testing and production.
+
+    Paths:
+        paths: Defines individual endpoints (URLs) and their operations (HTTP methods like GET, POST) that the API exposes, along with a summary, description, security requirements, request bodies, and potential responses.
+
+    Components:
+        components: This is a reusable section where you define objects for security schemes, request bodies, responses, schemas, parameters, etc., that can be referenced elsewhere in the document.
+
+    Security Schemes:
+        securitySchemes: Defines authentication methods that the API supports. Here, an API key is specified for use in the request header.
+
+    Schemas:
+        schemas: Detailed structures for the request and response objects, including types, required fields, and descriptions of each field.
+
+    Responses:
+        responses: Describes the possible responses that can be returned by the API, including successful responses and various errors. It also details the headers that might be included, like rate limiting headers.
+
+    Dummy Endpoint (Optional):
+        A dummy endpoint like /flights/booking/info is included to avoid unused schema validation issues and is a placeholder for future implementation. This shows that the API is designed with expandability in mind.
+
+    Rate Limiting Headers:
+
+    X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset: These headers are part of the response definition and are used to convey the current state of rate limiting to the consumer.
+
+    Retry-After Header:
+
+    Retry-After: This header, when included in the 429 Too Many Requests response, indicates to the consumer how long to wait before making a new request.
+
+The TakeFlight API design ensures clarity, ease of use, and forward compatibility. The use of placeholders and dummy endpoints reflects a scalable design approach, allowing for future extensions and modifications without significant overhauls to the existing structure. 
+
+I have achieved 'Scalability' in this API design by keeping the design modular, with a clear separation of concerns and the use of reusable components, which the OpenAPI Specification supports well.
