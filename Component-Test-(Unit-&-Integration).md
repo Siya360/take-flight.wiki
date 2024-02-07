@@ -27,3 +27,39 @@
 ## Summary:
 
 These tests combine elements of both unit and integration testing. They verify individual functionalities (unit tests) and how they integrate and work together within the components (integration tests), ensuring that user interactions lead to the correct outcomes in the UI. This dual approach is particularly effective for frontend components, where user interaction often involves integrated behaviours spanning multiple functionalities.
+
+## App.js Component Test
+
+The App.test.js file is designed to test the main App component of the TakeFlight demo application, ensuring that routing and modal functionality work as expected. Below is a breakdown of each test and how it functions:
+
+The following tests are conducted to verify that the TakeFlight demo application's routing is working as intended and that the modal functionalities for login and sign-up are fully operational. These tests are a combination of unit testing, which involves testing individual components in isolation, and integration testing, which involves testing the integration of multiple components such as routing and modal states. This methodology allows us to thoroughly test the core functionalities of the application by ensuring both component isolation and cooperative behaviour.
+
+## Test 1: Renders NewFlight as the Default Route
+
+    Objective: This test ensures that when the application is accessed with the root path ("/"), it correctly displays the NewFlight component.
+    Method: The App component is rendered within a MemoryRouter with an initial entry of the root path. The MemoryRouter is used to simulate the routing context for the test environment.
+    Verification: The test checks if the text specific to the NewFlight component is present in the document, confirming that the component is rendered as expected for the root path.
+
+## Test 2: Navigates to FlightList When Flights Route is Accessed
+
+    Objective: To verify that navigating to "/flights" correctly displays the FlightList component.
+    Method: Similar to the first test, but with an initial entry point to "/flights". This simulates a user navigating to the flight listing page.
+    Verification: Checks for the presence of text indicating that flights are loading, which is part of the FlightList component's UI. This confirms that the correct component is rendered for the "/flights" route.
+
+## Test 3: Navigates to FlightDetails for a Specific Flight
+
+    Objective: Ensures that the application correctly displays flight details when a specific flight detail route is accessed.
+    Method: The test renders the App component within a MemoryRouter, this time with an initial entry pointing to a specific flight detail page (e.g., "/flight-details/123").
+    Verification: Looks for the presence of a "Flight Details" text, which is assumed to be part of the FlightDetails component, confirming that this component is rendered when accessing a specific flight's details.
+
+## Test 4: Renders LoginModal When Login Button is Clicked
+
+    Objective: To confirm that the login modal opens when the login button is clicked.
+    Method: After rendering the App component, this test simulates a user click on the "Log In" button.
+    Verification: Utilizes await screen.findByRole('dialogue') to asynchronously find the login dialog modal and then checks if it contains the expected text, confirming that the LoginModal is displayed upon clicking the login button.
+
+## Test 5: Renders SignUpModal When Sign Up Button is Clicked
+
+    Objective: Similar to the previous test but for verifying the sign-up modal's functionality.
+    Method: It clicks the "Sign Up" button and waits for the sign-up modal to appear.
+    Verification: Confirms that the SignUpModal contains the appropriate text, indicating that it is correctly rendered when the sign-up button is clicked.
