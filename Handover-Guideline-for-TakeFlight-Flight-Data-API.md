@@ -74,16 +74,12 @@ Front-End Integration Steps:
 
 ## Documentation and Repository:
 
-    GitHub Repo: https://github.com/<username>/take-flight
+    GitHub Repo: https://github.com/Siya360/take-flight
     Branch: development
     API Specification: swagger.json
 
 **Contact Information:**
 
-    Developer: [Your Name]
-    Email: [Your Email]
-    Slack/Discord: [Your Contact Channel]
+    Developer: Siya
+    Email: Siya360@gmail.com
 
-Feel free to reach out for any clarifications or further discussions on the API implementation.
-
-This guide should equip the front-end or full-stack developer(s) with a clear understanding of the current state of the API, expectations for front-end integration, and the next steps.
