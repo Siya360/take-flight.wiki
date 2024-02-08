@@ -271,3 +271,158 @@ The SignUpModal component is a responsive, user-friendly modal dialogue that enc
 **Conclusion**
 
 The SignUpModal component is a crucial element in creating a user-friendly, accessible, and engaging sign-up process. By encapsulating the sign-up form within a modal dialogue, it offers a focused and distraction-free environment for users to register and join your application.
+
+# flightActions Component Test
+
+**Module: flightActions**
+
+Purpose: Contains actions and action creators related to fetching flights data. It also includes a thunk for asynchronous fetching of flights.
+
+**Actions:**
+
+    GET_FLIGHTS_BEGIN: Dispatched when the process of fetching flights begins.
+    GET_FLIGHTS_SUCCESS: Dispatched when flights have been successfully fetched. Contains the flights data as payload.
+    GET_FLIGHTS_FAILURE: Dispatched when there has been an error fetching flights. Contains the error as payload.
+
+**Action Creators:**
+
+    getFlightsBegin(): Creates an action to indicate the start of flights fetching.
+    getFlightsSuccess(flights): Creates an action to indicate the successful fetching of flights, including the flights data.
+    getFlightsFailure(error): Creates an action to indicate an error occurred during flights fetching, including the error information.
+
+**Thunk:**
+
+    getFlights(): Function (thunk) that dispatches getFlightsBegin action, performs the API call to fetch flights and then dispatches either getFlightsSuccess or getFlightsFailure based on the API call result.
+
+**Usage:**
+
+These actions are used with Redux's dispatch function to manage flight-related states in the application. The getFlights thunk allows for asynchronous API calls within Redux action creators.
+
+_javascript_
+
+`dispatch(getFlights());`
+
+This modular approach allows for the separation of concerns within the application, facilitating easier state management and testing.
+
+# flightReducer Component Test
+
+**Module:** flightReducer
+
+**Purpose:** Manages the state related to flights in the application. It listens to dispatched flight-related actions and updates the state accordingly.
+
+**State Shape:**
+
+_javascript_
+
+`{`
+  `items: [], // array of flight objects`
+  `loading: false, // boolean representing if the flights are currently being fetched`
+  `error: null, // error object or null if there's no error`
+`}`
+
+**Handled Actions:**
+
+    GET_FLIGHTS_BEGIN: Sets loading to true and resets error to null.
+    GET_FLIGHTS_SUCCESS: Updates items with the fetched flights, sets loading to false.
+    GET_FLIGHTS_FAILURE: Sets error with the encountered error and sets loading to false.
+
+**Usage:**
+
+This reducer is intended to be used with the Redux store to manage the application's state related to flights.
+
+
+# FlightCard Component Test 
+
+**Overview**
+
+This unit/integration test verifies the correct rendering of the FlightCard component. The FlightCard component is responsible for displaying flight details such as airline name, departure time, arrival time, duration, and price.
+
+**Test Environment Setup**
+
+    Framework: Jest
+    Testing Library: React Testing Library
+    Router: React Router DOM
+
+**Test File Location**
+
+The test file is located at /client/tests/pages/FlightCard.test.js.
+
+**Test Description**
+
+The test suite contains one test case:
+
+    renders correctly: Verifies that the FlightCard component renders with the correct flight details.
+
+**Mock Data**
+
+A mock flight object (mockFlight) is created to simulate flight data for testing purposes. This mock flight object includes properties such as id, airline, departureTime, arrivalTime, duration, and price.
+Test Procedure
+
+    Rendering FlightCard Component: The FlightCard component is rendered within a BrowserRouter to simulate the routing context.
+
+    Assertions: The test asserts that the rendered FlightCard component contains the expected flight details. Assertions are made to ensure that:
+        The airline name is displayed correctly.
+        The departure and arrival times are displayed correctly.
+        The duration of the flight is displayed correctly.
+        The price of the flight is displayed correctly.
+
+**Test Execution**
+
+To execute the test suite, run the following command:
+
+zsh
+
+`yarn test FlightCard.test.js`
+
+**Additional Tests**
+
+Additional test cases can be added to cover more scenarios, such as simulating user interactions or testing additional logic within the FlightCard component.
+
+# FlightList Page Test 
+
+**Overview**
+
+This unit test suite verifies the functionality of the FlightList page component. The FlightList page component is responsible for displaying a list of flights and loading more flights upon user interaction.
+Test Environment Setup
+
+    Framework: Jest
+    Testing Library: React Testing Library
+
+**Test File Location**
+
+The test file is located at /client/tests/pages/FlightList.test.js.
+Test Descriptions
+
+**The test suite contains two test cases:**
+
+    loads and displays flights: Verifies that the FlightList component loads and displays flights correctly.
+
+    loads more flights on button click: Verifies that the FlightList component successfully loads more flights when the "Load More" button is clicked.
+
+**Test Procedures**
+
+    Rendering FlightList Component: The FlightList component is rendered using the render function provided by React Testing Library.
+
+    Loading and Displaying Flights: In the first test case, the test waits for flights to be loaded and then asserts that the expected flight (e.g., "Flight #123") is displayed on the page.
+
+    Simulating Button Click: In the second test case, the test simulates a click on the "Load More" button using the fireEvent.click function. This triggers the loading of more flights.
+
+    Verifying Loaded Flights: After the button click, the test waits for more flights to be loaded and asserts that the additional flight (e.g., "Flight #456") is displayed on the page.
+
+**Test Execution**
+
+To execute the test suite, run the following command:
+
+zsh
+
+`yarn test FlightList.test.js`
+
+**Notes**
+
+    The tests use asynchronous operations, such as waiting for flights to load (waitFor) and waiting for user interactions (fireEvent.click). This ensures that the test accurately reflects the behavior of the FlightList component.
+
+    Assertions are made using screen.getByText to ensure that the expected text content is present on the page.
+
+**Additional Tests**
+
+Additional test cases can be added to cover more scenarios, such as error handling, sorting functionality, or testing with different sets of mock data.
