@@ -232,7 +232,7 @@ function App() {
 
 **Styling**
 
-The modal styling can be customized using the Material-UI sx prop or styled components. The modal style is set to centre the LoginForm within the viewport, providing a backdrop for focus and interaction.
+The modal styling can be customized using the Material-UI sx prop or styled-components. The modal style is set to centre the LoginForm within the viewport, providing a backdrop for focus and interaction.
 Best Practices
 
     Accessibility: Ensure that the modal is accessible, including managing focus for keyboard users and screen reader announcements.
@@ -243,4 +243,31 @@ Best Practices
 
 The LoginModal component is a key part of the user authentication flow, offering a modal-based interface for login actions. It integrates closely with the LoginForm to provide a seamless and accessible user experience.
 
-SignUpModal Component Test
+# SignUpModal Component Test
+
+**Overview**
+
+The SignUpModal component is a responsive, user-friendly modal dialogue that encapsulates the SignUpForm component, providing a seamless and intuitive sign-up experience for users. This modal is designed to appear over the application's main content, offering a dedicated space for users to enter their sign-up information without navigating away from their current context.
+
+**Features**
+
+    Modal Design: Utilizes Material-UI's Modal component to present a floating dialogue that overlays the main content, focusing the user's attention on the sign-up process.
+    Dynamic Styling: Implements a responsive design that adjusts the modal's position and appearance, ensuring optimal usability across various devices and screen sizes.
+    Accessibility: Designed with accessibility in mind, featuring aria attributes and keyboard navigation support to enhance usability for all users.
+    Integration with SignUpForm: Directly incorporates the SignUpForm component, streamlining the user input process for sign-up actions within a modal context.
+
+**Props**
+
+    open (bool): Controls the visibility of the modal. When true, the modal is displayed; when false, the modal is hidden.
+    onClose (func): A callback function that is called when the modal is requested to be closed, either through interactions like clicking on a backdrop or pressing the ESC key.
+    onSignUp (func): Callback function that is triggered when the sign-up action is initiated from within the SignUpForm component.
+
+## Best Practices
+
+    State Management: Manage the open state of the modal at a higher level (such as the parent component) to allow for flexible control over the modal's visibility based on various user interactions.
+    Accessibility Considerations: Ensure that focus management practices are applied, especially in scenarios where the modal is opened or closed, to maintain a seamless and accessible user experience.
+    Form Validation: Leverage form validation within the SignUpForm to provide immediate feedback to users about any input errors or requirements, enhancing the overall user experience.
+
+**Conclusion**
+
+The SignUpModal component is a crucial element in creating a user-friendly, accessible, and engaging sign-up process. By encapsulating the sign-up form within a modal dialogue, it offers a focused and distraction-free environment for users to register and join your application.
