@@ -426,3 +426,30 @@ zsh
 **Additional Tests**
 
 Additional test cases can be added to cover more scenarios, such as error handling, sorting functionality, or testing with different sets of mock data.
+
+# Test Documentation: SortFlights Component
+
+## Overview:
+
+This test suite validates the behaviour of the SortFlights component. The component allows users to select a sorting option for flights and triggers a callback function (onSort) with the selected option.
+Test Description:
+
+    Test Name: calls onSort with the correct sort option
+    Test Scenario: Simulates the user interaction with the SortFlights component by clicking on the sort button and selecting a sort option.
+    Expected Outcome: The onSort callback function should be called with the correct sort option.
+
+**Test Steps:**
+
+    Render Component:
+        Render the SortFlights component with a mock function (mockOnSort) passed as the onSort prop.
+
+    Simulate User Interaction:
+        Simulate the user clicking on the sort button within the SortFlights component.
+
+    Select Sort Option:
+        Simulate the user selecting a sort option (e.g., "Price Low to High") from the dropdown menu.
+
+    Verify Callback Function Call:
+        Assert that the mockOnSort function was called with the expected sort option ('PriceLowToHigh').
+
+Test Implementation:
