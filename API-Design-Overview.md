@@ -26,7 +26,7 @@ This section provides metadata about the API, including a version number, a titl
 **yaml**
 
 `servers:`
-  `- url: 'https://virtserver.swaggerhub.com/SIYA360_1/Take-Flight-API/1.0.0'`
+  `- URL: 'https://virtserver.swaggerhub.com/SIYA360_1/Take-Flight-API/1.0.0'`
     `description: SwaggerHub API Auto Mocking server for testing`
   `- url: 'http://localhost:3000'`
     `description: Local development server`
@@ -110,7 +110,7 @@ This API design document serves as a contract that outlines how your API behaves
         schemas: Detailed structures for the request and response objects, including types, required fields, and descriptions of each field.
 
     Responses:
-        responses: Describes the possible responses that can be returned by the API, including successful responses and various errors. It also details the headers that might be included, like rate limiting headers.
+        responses: Describes the possible responses that can be returned by the API, including successful responses and various errors. It also details the headers that might be included, like rate-limiting headers.
 
     Dummy Endpoint (Optional):
         A dummy endpoint like /flights/booking/info is included to avoid unused schema validation issues and is a placeholder for future implementation. This shows that the API is designed with expandability in mind.
@@ -128,3 +128,11 @@ The TakeFlight API design ensures clarity, ease of use, and forward compatibilit
 I have achieved 'Scalability' in this API design by keeping the design modular, with a clear separation of concerns and the use of reusable components, which the OpenAPI Specification supports well.
 
 TakeFlight public API URL: https://app.swaggerhub.com/apis/SIYA360_1/Take-Flight-API/1.0.0
+
+
+**Dynamic Rate Limits:** Your rate_limit_by_endpoint decorator smartly applies limits based on the specific endpoint, allowing finer control.
+**Header Handling:** Including informative rate-limiting headers in the responses (X-RateLimit-Limit, etc.), which is a great practice for
+API consumers.
+
+**Centralized Configuration:** Keeping rate-limiting settings in config.py promotes maintainability.
+**Overall Structure:** The code is readable and strikes a good balance between flexibility and clarity.
