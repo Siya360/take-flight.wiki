@@ -49,6 +49,46 @@ The above components work together to create a user flow from searching and list
 
 **Workflow:** It might use a callback function passed from FlightList.js to sort the data without making additional API calls, relying on the front end to reorganize the displayed list.
 
+# Core Flight Search Functionalities
+
+`Flight Search Creation (/search/create):`
+
+Initiates a new flight search request on the Skyscanner platform.
+Takes a JSON payload containing the user's search criteria (destination, travel dates, etc.).
+Returns a status code and potentially a session token or other identifier from Skyscanner.
+
+`Flight Search Polling (/search/poll/<session_token>):`
+
+Checks the status of a previously initiated flight search using a session token.
+Retrieves flight results from Skyscanner if the search is complete.
+
+## Error Handling
+
+### Bad Request Handling (400):
+Catches invalid user input, such as missing data in the search payload. Returns a descriptive error message.
+
+### Skyscanner API Error Handling:
+Handles various error scenarios that might occur during communication with the Skyscanner API, including:
+Authentication failures (401)
+Access restrictions (403)
+Resource not found (404)
+Rate limits exceeded (429)
+Server-side errors on Skyscanner's end (500, 502, 503)
+
+### Rate Limit Handling (429):
+Specifically intercepts rate-limiting errors from Skyscanner. Provides an informative message to the user, potentially suggesting to contact their account manager.
+
+### Supporting Features
+
+**Circuit Breaker:** Protects the API from cascading failures when Skyscanner's service might be temporarily unavailable.
+**Retries:** Automatically retries failed requests to Skyscanner within limits, improving resilience.
+**Logging:** Records important events, errors, and requests for debugging and analysis.
+
+### Inferred Capabilities
+
+**API Key Handling:** The code loads your Skyscanner API key from environment variables (the SKYSCANNER_API_KEY variable, obtained using os.getenv()) . This is a common security practice to avoid hardcoding sensitive keys directly into your codebase.
+**Payload Validation**: The code defines the validation of the flight search payload to ensure it meets Skyscanner's requirements.
+
 
 
 
